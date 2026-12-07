@@ -2,12 +2,5 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "favela-eqw",
   "compatibility_date": "2025-01-01",
-  "pages_build_output_dir": "./dist",
-  "compatibility_flags": ["nodejs_compat"],
-  "kv_namespaces": [
-    {
-      "binding": "FAVELA_KV",
-      "id": "0297ab900a444a5e93cccf8cddeac4ee"
-    }
-  ]
+  "pages_build_output_dir": "./dist"
 }

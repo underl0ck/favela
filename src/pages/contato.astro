@@ -1,70 +1,41 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Card from '../components/Card.astro';
-import ContactForm from '../components/ContactForm.astro';
-import { Image } from 'astro:assets';
-
-const contactInfo = [
-  {
-    title: 'Localização',
-    items: ['Diadema, SP', 'Peabiru, PR', 'Sao Paulo, SP'],
-  },
-  {
-    title: 'Contato Direto',
-    items: ['Email: contato@favelahacker.com.br', 'Instagram: @favelahacker_'],
-  },
-];
-
-const socialLinks = [
-  { name: 'GitHub', url: 'https://github.com/favelahacker' },
-  { name: 'Twitter', url: 'https://twitter.com/favelahacker' },
-  { name: 'Instagram', url: 'https://instagram.com/favelahacker_' },
-];
 ---
 
 <Layout
   title="Contato - Favela Hacker"
-  description="Entre em contato com a equipe do Favela Hacker"
+  description="Fale diretamente com a comunidade Favela Hacker."
 >
-  <div class="max-w-2xl mx-auto">
-    <Image
-      src="https://images.pexels.com/photos/3861972/pexels-photo-3861972.jpeg"
-      alt="Contato Favela Hacker"
-      width={800}
-      height={400}
-      class="w-full h-64 object-cover rounded-lg mb-8"
-      loading="eager"
-      decoding="sync"
-    />
-
-    <h1 class="text-3xl font-mono text-terminal-green mb-8">Entre em Contato</h1>
-
-    <div class="grid md:grid-cols-2 gap-8 mb-12">
-      {contactInfo.map((section) => (
-        <Card title={section.title}>
-          {section.items.map((item) => (
-            <p class="mb-2">{item}</p>
-          ))}
-        </Card>
-      ))}
-    </div>
-
-    <ContactForm />
-
-    <div class="mt-12">
-      <h2 class="text-2xl font-mono text-terminal-green mb-6">Redes Sociais</h2>
-      <div class="flex gap-6">
-        {socialLinks.map((link) => (
-          <a
-            href={link.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-terminal-green hover:text-terminal-dark-green"
-          >
-            {link.name}
-          </a>
-        ))}
-      </div>
-    </div>
-  </div>
+  <section class="mx-auto max-w-3xl py-8">
+    <h1 class="mb-6 font-mono text-3xl font-bold text-green-700 dark:text-green-500 md:text-4xl">
+      $ ping favela_hacker
+    </h1>
+    <p class="mb-8 text-lg leading-relaxed text-zinc-700 dark:text-zinc-300">
+      Sem formulários burocráticos, sem robôs te enrolando. Se quiser trocar ideia, mentorar, aprender ou fechar uma parceria, chama no canal direto.
+    </p>
+    <nav aria-label="Canais de contato" class="flex flex-wrap gap-4 font-mono">
+      <a
+        href="mailto:contato@favelahacker.com.br"
+        class="rounded border border-green-700 px-5 py-3 text-green-800 transition-colors hover:bg-green-100 dark:border-green-500 dark:text-green-400 dark:hover:bg-zinc-900"
+      >Email</a>
+      <a
+        href="https://github.com/favelahacker"
+        target="_blank"
+        rel="noreferrer"
+        class="rounded border border-green-700 px-5 py-3 text-green-800 transition-colors hover:bg-green-100 dark:border-green-500 dark:text-green-400 dark:hover:bg-zinc-900"
+      >GitHub</a>
+      <a
+        href="https://instagram.com/favelahacker_"
+        target="_blank"
+        rel="noreferrer"
+        class="rounded border border-green-700 px-5 py-3 text-green-800 transition-colors hover:bg-green-100 dark:border-green-500 dark:text-green-400 dark:hover:bg-zinc-900"
+      >Instagram</a>
+      <a
+        href="https://twitter.com/favelahacker"
+        target="_blank"
+        rel="noreferrer"
+        class="rounded border border-green-700 px-5 py-3 text-green-800 transition-colors hover:bg-green-100 dark:border-green-500 dark:text-green-400 dark:hover:bg-zinc-900"
+      >Twitter</a>
+    </nav>
+  </section>
 </Layout>

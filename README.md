@@ -1,83 +1,28 @@
-# Favela Hacker
+# Favela Hacker: O Protocolo 🚀
 
-![Favela Hacker](https://images.pexels.com/photos/3861958/pexels-photo-3861958.jpeg)
+> "Em 2010, um jovem engraxate em São Paulo nos perguntou o que era um computador. Hoje, somos a ponte entre a quebrada e a cibersegurança."
 
-Favela Hacker é uma iniciativa que visa democratizar o conhecimento em cibersegurança, criando oportunidades reais para jovens talentosos de comunidades.
+O Favela Hacker não é uma ONG tradicional. É um **protocolo open-source de inclusão social e tecnológica**. Nós não construímos prédios; construímos caminhos. 
 
-## 🚀 Recursos
+Este repositório contém o código-fonte do nosso site e, mais importante, a nossa metodologia de como mentorar, ensinar e inserir talentos da periferia na indústria de tecnologia.
 
-- ✅ Design moderno com tema terminal
-- ✅ Modo claro/escuro
-- ✅ Blog integrado com MDX
-- ✅ Formulário de contato com rate limiting
-- ✅ SEO otimizado
-- ✅ Feed RSS
-- ✅ Sitemap automático
-- ✅ Totalmente responsivo
+## 🧠 A Filosofia (O Hacker Ethic)
+1. **Humanidade Primeiro:** Não se ensina tecnologia para quem está com fome. (Foi assim que nasceram nossas cestas básicas na COVID-19).
+2. **Talento não tem CEP:** A periferia tem os melhores hackers, só precisamos dar a eles a infraestrutura e a mentoria.
+3. **Open Source:** Nossa metodologia é livre. Faça um *fork* desta ideia, adapte para a sua cidade e ajude a mudar o ecossistema.
+
+## 🤝 Mantenedores e Parceiros
+- **Fundadores:** Fernando Cardoso & Thiago Laurito
+- **Comunidade:** RTFM (Red Team Freakin' Maniacs) & Mente Binária
 
 ## 🛠️ Stack Tecnológico
-
-- [Astro](https://astro.build)
+- [Astro](https://astro.build) (SSG)
 - [Tailwind CSS](https://tailwindcss.com)
 - [MDX](https://mdxjs.com)
-- [TypeScript](https://www.typescriptlang.org)
+- Cloudflare Pages (Hosting & Edge)
+- Cloudflare KV (Rate Limiting) & Turnstile (Bot Protection)
 
-## 📦 Estrutura do Projeto
-
-```
-├── public/              # Arquivos estáticos
-├── src/
-│   ├── components/      # Componentes Astro
-│   ├── content/         # Conteúdo do blog (MDX)
-│   ├── layouts/         # Layouts reutilizáveis
-│   ├── lib/            # Utilitários e funções
-│   ├── pages/          # Páginas da aplicação
-│   └── styles/         # Estilos globais
-├── astro.config.mjs    # Configuração do Astro
-└── tailwind.config.mjs # Configuração do Tailwind
-```
-
-## 🧞 Comandos
-
-| Comando                   | Ação                                                     |
-| :----------------------- | :------------------------------------------------------- |
-| `npm install`            | Instala as dependências                                  |
-| `npm run dev`            | Inicia o servidor de desenvolvimento em `localhost:4321` |
-| `npm run build`          | Gera a versão de produção em `./dist/`                  |
-| `npm run preview`        | Visualiza a versão de produção localmente               |
-
-## 🎨 Personalização
-
-### Temas
-
-O projeto suporta tema claro e escuro, com uma estética inspirada em terminal. As cores podem ser personalizadas em:
-
-- `src/styles/global.css`: Variáveis CSS para cores
-- `tailwind.config.mjs`: Configuração de cores do Tailwind
-
-### Blog
-
-Os posts do blog são escritos em MDX e armazenados em `src/content/blog/`. Cada post deve incluir:
-
-```yaml
----
-title: 'Título do Post'
-description: 'Descrição do post'
-pubDate: '2024-03-16'
-heroImage: 'URL da imagem de capa'
----
-```
-
-## 📝 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 👥 Contribuição
-
-Contribuições são bem-vindas! Por favor, leia nossas [diretrizes de contribuição](CONTRIBUTING.md) antes de submeter um PR.
-
-## 📧 Contato
-
-- Email: contato@favelahacker.org
-- Twitter: [@favelahacker](https://twitter.com/favelahacker)
-- LinkedIn: [Favela Hacker](https://linkedin.com/company/favelahacker)
+## 🚦 Como Contribuir / Fazer um Fork
+- **Quero Mentorar:** Abra uma Issue ou entre em contato.
+- **Quero Aprender:** Junte-se à nossa comunidade.
+- **Quero Criar um Nó:** Clone este repositório, leia a pasta `/playbook` (em breve) e adapte para o seu bairro.

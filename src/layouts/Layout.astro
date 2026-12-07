@@ -8,14 +8,12 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
-  type?: 'default' | 'blog';
 }
 
-const { 
-  title = SITE_TITLE, 
+const {
+  title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   image,
-  type = 'default'
 } = Astro.props;
 ---
 
