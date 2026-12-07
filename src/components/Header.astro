@@ -4,13 +4,13 @@ import ThemeToggle from './ThemeToggle.astro';
 import { SITE_TITLE } from '../consts';
 ---
 
-<header class="border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 sticky top-0 z-50">
-  <nav class="container mx-auto px-4 py-4 relative">
+<header class="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/90">
+  <nav class="container mx-auto relative px-4 py-4">
     <div class="flex items-center justify-between">
       
       <!-- 1. LOGO (Left) -->
       <h2 class="text-2xl font-mono flex items-center gap-3">
-        <a href="/" class="text-green-600 dark:text-green-500 hover:text-green-700 dark:hover:text-green-400 transition-colors flex items-center gap-2">
+        <a href="/" class="text-green-600 dark:text-green-500 hover:text-green-500 dark:hover:text-green-400 transition-colors duration-300 flex items-center gap-2">
           <img 
             src="/favela-hacker-logo.svg" 
             alt="Favela Hacker Logo" 
@@ -19,7 +19,7 @@ import { SITE_TITLE } from '../consts';
             class="w-10 h-10"
             loading="eager"
           />
-          <span class="font-bold">{SITE_TITLE}</span>
+          <span class="font-bold tracking-tight">{SITE_TITLE}</span>
         </a>
       </h2>
 
@@ -34,27 +34,29 @@ import { SITE_TITLE } from '../consts';
       </div>
 
       <!-- 3. RIGHT SIDE CONTROLS (Theme + Hamburger) -->
-      <div class="flex items-center gap-4">
+      <div class="flex items-center gap-3">
         <button
           id="mobile-menu-btn"
-          class="md:hidden p-2 rounded-lg bg-green-600/10 hover:bg-green-600/20 transition-colors text-green-600 dark:text-green-500 focus:outline-none"
+          class="md:hidden inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-green-600/10 hover:bg-green-600/20 transition-all duration-300 text-green-600 dark:text-green-500 focus:outline-none active:scale-95"
           aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
         >
-          <span class="text-2xl font-bold">≡</span>
+          <span class="text-2xl font-bold leading-none">≡</span>
         </button>
         <ThemeToggle />
       </div>
 
     </div>
 
-    <!-- 4. MOBILE DROPDOWN MENU (Hidden by default) -->
-    <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-lg flex flex-col p-4 gap-2">
-      <HeaderLink href="/" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Início</HeaderLink>
-      <HeaderLink href="/sobre" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Manifesto</HeaderLink>
-      <HeaderLink href="/programa" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Playbook</HeaderLink>
-      <HeaderLink href="/guias" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Guias</HeaderLink>
-      <HeaderLink href="/mentor" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Rede de Mentores</HeaderLink>
-      <HeaderLink href="/contato" class="block px-3 py-2 rounded hover:bg-zinc-100 dark:hover:bg-zinc-800">Contato</HeaderLink>
+    <!-- 4. MOBILE DROPDOWN MENU -->
+    <div id="mobile-menu" class="hidden absolute top-full left-0 right-0 origin-top scale-y-95 opacity-0 pointer-events-none -translate-y-2 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-zinc-200 dark:border-zinc-800 shadow-lg flex flex-col p-4 gap-2 transition-all duration-200 ease-out">
+      <HeaderLink href="/" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Início</HeaderLink>
+      <HeaderLink href="/sobre" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Manifesto</HeaderLink>
+      <HeaderLink href="/programa" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Playbook</HeaderLink>
+      <HeaderLink href="/guias" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Guias</HeaderLink>
+      <HeaderLink href="/mentor" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Rede de Mentores</HeaderLink>
+      <HeaderLink href="/contato" class="block min-h-[44px] px-3 py-3 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800">Contato</HeaderLink>
     </div>
 
   </nav>
@@ -66,8 +68,31 @@ import { SITE_TITLE } from '../consts';
     const menu = document.getElementById('mobile-menu');
     
     if (btn && menu) {
+      const openMenu = () => {
+        menu.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          menu.classList.remove('scale-y-95', 'opacity-0', 'pointer-events-none', '-translate-y-2');
+          menu.classList.add('scale-y-100', 'opacity-100', 'translate-y-0');
+        });
+        btn.setAttribute('aria-expanded', 'true');
+      };
+      const closeMenu = () => {
+        menu.classList.add('scale-y-95', 'opacity-0', 'pointer-events-none', '-translate-y-2');
+        menu.classList.remove('scale-y-100', 'opacity-100', 'translate-y-0');
+        btn.setAttribute('aria-expanded', 'false');
+        setTimeout(() => {
+          if (btn.getAttribute('aria-expanded') === 'false') menu.classList.add('hidden');
+        }, 200);
+      };
       btn.addEventListener('click', () => {
-        menu.classList.toggle('hidden');
+        const isOpen = btn.getAttribute('aria-expanded') === 'true';
+        if (isOpen) closeMenu(); else openMenu();
+      });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', closeMenu);
+      });
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) closeMenu();
       });
     }
   });

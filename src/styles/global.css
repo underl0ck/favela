@@ -87,25 +87,24 @@ body {
 }
 
 .card {
-  background: rgba(0, 255, 0, 0.05);
-  border: 1px solid var(--terminal-border);
-  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  border-radius: 1rem;
   padding: 1.5rem;
   transition: all 0.3s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(6px);
 }
 
-.light .card {
-  background: rgba(0, 128, 0, 0.05);
+:root:not(.light) .card {
+  background: rgba(24, 24, 27, 0.55);
+  border-color: rgba(63, 63, 70, 0.9);
 }
 
 .card:hover {
-  border-color: var(--terminal-green);
+  border-color: rgba(34, 197, 94, 0.5);
   transform: translateY(-2px);
-  box-shadow: 0 0 20px rgba(0, 255, 0, 0.1);
-}
-
-.light .card:hover {
-  box-shadow: 0 0 20px rgba(0, 128, 0, 0.1);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.08);
 }
 
 .button {
@@ -114,7 +113,7 @@ body {
   background-color: var(--terminal-green);
   color: var(--terminal-bg);
   border: none;
-  border-radius: 4px;
+  border-radius: 0.5rem;
   font-family: monospace;
   font-weight: bold;
   text-transform: uppercase;
@@ -125,12 +124,12 @@ body {
 
 .button:hover {
   background-color: var(--terminal-dark-green);
-  transform: translateY(-2px);
-  box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
 }
 
-.light .button:hover {
-  box-shadow: 0 0 15px rgba(0, 128, 0, 0.3);
+.button:active {
+  transform: scale(0.97);
 }
 
 .form-input {

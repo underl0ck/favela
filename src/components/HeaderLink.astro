@@ -11,8 +11,9 @@ const isActive = href === pathname || href === '/' + (pathname.match(/[^\/]+/g)?
 <a
   href={href}
   class:list={[
-    'font-mono text-zinc-700 dark:text-zinc-300 hover:text-green-700 dark:hover:text-green-500 transition-colors border-b-2 border-transparent whitespace-nowrap text-sm md:text-base',
+    'font-mono text-zinc-700 dark:text-zinc-300 hover:text-green-600 dark:hover:text-green-400 transition-colors duration-300 border-b-2 border-transparent whitespace-nowrap text-sm md:text-base',
     { 'text-green-700 dark:text-green-500 border-green-700 dark:border-green-500': isActive },
+    className,
   ]}
   {...props}
 >
